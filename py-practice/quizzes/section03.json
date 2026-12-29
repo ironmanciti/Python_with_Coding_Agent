@@ -1,0 +1,115 @@
+{
+  "section": "03",
+  "title": "Section 3. 제어문",
+  "version": "1.0.0",
+  "questions": [
+    {
+      "id": "s03-q1",
+      "lecture": "수업 1",
+      "topic": "if / elif / else",
+      "question": "이 코드의 출력 결과로 올바른 것은?",
+      "code": "score = 95\nif score >= 80:\n    grade = \"B\"\nelif score >= 90:\n    grade = \"A\"\nelse:\n    grade = \"C\"\nprint(grade)",
+      "choices": {
+        "A": "A",
+        "B": "B",
+        "C": "C"
+      },
+      "answer": "B",
+      "wrongReasons": {
+        "A": "95 는 90 이상이지만, elif 는 앞의 조건이 거짓일 때만 확인합니다. 수업 1의 실행 순서 설명을 다시 확인하십시오.",
+        "C": "else 블록은 위의 모든 조건이 거짓일 때만 실행됩니다. 첫 번째 조건 score >= 80 의 결과를 계산해 보십시오."
+      },
+      "explanation": "if / elif / else 는 조건이 참인 첫 번째 블록만 실행합니다. score >= 80 이 먼저 참이 되므로 grade 는 \"B\" 이고, 나머지 조건은 확인하지 않습니다. 큰 기준부터 확인하도록 조건의 순서를 정해야 합니다."
+    },
+    {
+      "id": "s03-q2",
+      "lecture": "수업 2",
+      "topic": "Truthy와 Falsy",
+      "question": "이 코드의 출력 결과로 올바른 것은?",
+      "code": "value = \" \"\nif value:\n    print(\"있음\")\nelse:\n    print(\"없음\")",
+      "choices": {
+        "A": "있음",
+        "B": "없음",
+        "C": "오류가 발생한다"
+      },
+      "answer": "A",
+      "wrongReasons": {
+        "B": "빈 문자열 \"\" 과 공백 하나가 있는 \" \" 는 다른 값입니다. 수업 2의 bool(\" \") 예를 다시 확인하십시오.",
+        "C": "if 문의 조건에는 bool 이 아닌 값도 쓸 수 있습니다. 수업 2의 Truthy와 Falsy 표를 다시 확인하십시오."
+      },
+      "explanation": "공백 문자도 문자이므로 \" \" 는 빈 문자열이 아니며 Truthy 입니다. 따라서 if 블록이 실행되어 \"있음\" 이 출력됩니다. 공백만 입력한 경우를 걸러 내려면 strip() 으로 공백을 제거한 뒤 확인합니다."
+    },
+    {
+      "id": "s03-q3",
+      "lecture": "수업 2",
+      "topic": "논리 연산자",
+      "question": "이 코드의 출력 결과로 올바른 것은?",
+      "code": "age = 17\nhas_ticket = True\nprint(age >= 19 and has_ticket, age >= 19 or has_ticket)",
+      "choices": {
+        "A": "False True",
+        "B": "True True",
+        "C": "False False"
+      },
+      "answer": "A",
+      "wrongReasons": {
+        "B": "and 는 양쪽이 모두 참이어야 참입니다. age >= 19 의 결과를 먼저 계산해 보십시오.",
+        "C": "or 는 한쪽이라도 참이면 참입니다. has_ticket 의 값을 다시 확인하십시오."
+      },
+      "explanation": "age >= 19 는 False 입니다. and 는 양쪽이 모두 참이어야 하므로 False, or 는 한쪽이 참이면 되므로 has_ticket 이 True 여서 True 입니다."
+    },
+    {
+      "id": "s03-q4",
+      "lecture": "수업 3",
+      "topic": "while 과 continue",
+      "question": "이 코드의 출력 결과로 올바른 것은?",
+      "code": "n = 0\nwhile n < 5:\n    n += 1\n    if n == 3:\n        continue\n    print(n, end=\" \")",
+      "choices": {
+        "A": "1 2 4 5",
+        "B": "1 2",
+        "C": "1 2 3 4 5"
+      },
+      "answer": "A",
+      "wrongReasons": {
+        "B": "continue 는 반복을 끝내지 않습니다. 반복을 끝내는 키워드와 다음 반복으로 넘어가는 키워드를 수업 3의 break와 continue 예제에서 비교하십시오.",
+        "C": "n 이 3 일 때 continue 가 실행되면 그 아래의 print 는 실행되지 않습니다. 수업 3의 continue 예제를 다시 확인하십시오."
+      },
+      "explanation": "continue 는 남은 코드를 건너뛰고 다음 반복으로 넘어갑니다. n 이 3 일 때만 print 가 실행되지 않으므로 1 2 4 5 가 출력됩니다."
+    },
+    {
+      "id": "s03-q5",
+      "lecture": "수업 4",
+      "topic": "range()",
+      "question": "이 코드의 출력 결과로 올바른 것은?",
+      "code": "for i in range(1, 10, 3):\n    print(i)",
+      "choices": {
+        "A": "1, 4, 7 (한 줄에 하나씩)",
+        "B": "1, 4, 7, 10 (한 줄에 하나씩)",
+        "C": "1, 3, 6, 9 (한 줄에 하나씩)"
+      },
+      "answer": "A",
+      "wrongReasons": {
+        "B": "range() 의 두 번째 값은 포함하지 않습니다. 수업 4의 range 표에서 range(1, 6) 이 만드는 값을 다시 확인하십시오.",
+        "C": "세 번째 값은 간격입니다. 시작 값 1 에서 3 씩 더해 보십시오."
+      },
+      "explanation": "range(1, 10, 3) 은 1 부터 10 앞까지 3 씩 증가한 값 1, 4, 7 을 만듭니다."
+    },
+    {
+      "id": "s03-q6",
+      "lecture": "수업 4",
+      "topic": "조건 표현식",
+      "question": "이 코드의 출력 결과로 올바른 것은?",
+      "code": "count = 0\nlabel = \"없음\" if not count else f\"{count}개\"\nprint(label)",
+      "choices": {
+        "A": "없음",
+        "B": "0개",
+        "C": "오류가 발생한다"
+      },
+      "answer": "A",
+      "wrongReasons": {
+        "B": "0 은 Falsy 입니다. not count 의 결과를 먼저 계산해 보십시오. 수업 2의 Truthy와 Falsy 표를 다시 확인하십시오.",
+        "C": "조건 표현식은 값1 if 조건 else 값2 형식으로, 값 자리에 f-string 도 쓸 수 있습니다. 수업 4의 조건 표현식 예제를 다시 확인하십시오."
+      },
+      "explanation": "count 가 0 이므로 not count 는 True 입니다. 조건이 참이므로 if 앞의 값 \"없음\" 이 label 에 할당됩니다."
+    }
+  ]
+}

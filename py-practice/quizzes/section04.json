@@ -1,0 +1,97 @@
+{
+  "section": "04",
+  "title": "Section 4. 함수와 타입 힌트",
+  "version": "1.0.0",
+  "questions": [
+    {
+      "id": "s04-q1",
+      "lecture": "수업 1",
+      "topic": "return 과 print",
+      "question": "이 코드의 출력 결과로 올바른 것은?",
+      "code": "def show_square(n: int) -> None:\n    print(n * n)\n\nresult = show_square(3)\nprint(result)",
+      "choices": {
+        "A": "9 다음 줄에 9",
+        "B": "9 다음 줄에 None",
+        "C": "None 만 출력"
+      },
+      "answer": "B",
+      "wrongReasons": {
+        "A": "show_square 안에는 return 이 없습니다. 수업 1의 \"return이 없는 함수\" 설명을 다시 확인하십시오.",
+        "C": "show_square(3) 을 호출하면 함수 안의 print 가 먼저 실행됩니다. 함수를 호출하는 줄에서 무엇이 출력되는지 생각해 보십시오."
+      },
+      "explanation": "show_square(3) 을 호출하면 함수 안에서 9 를 출력합니다. return 이 없는 함수는 None 을 돌려주므로 result 는 None 이고, 다음 줄에서 None 이 출력됩니다."
+    },
+    {
+      "id": "s04-q2",
+      "lecture": "수업 1",
+      "topic": "타입 힌트",
+      "question": "이 코드를 실행한 결과로 올바른 것은?",
+      "code": "def add(a: int, b: int) -> int:\n    return a + b\n\nprint(add(\"1\", \"2\"))",
+      "choices": {
+        "A": "3",
+        "B": "12",
+        "C": "TypeError 가 발생한다"
+      },
+      "answer": "B",
+      "wrongReasons": {
+        "A": "\"1\" 과 \"2\" 는 따옴표로 감싼 문자열입니다. 문자열끼리 + 로 연결한 결과를 Section 2 수업 2의 표에서 다시 확인하십시오.",
+        "C": "타입 힌트는 실행에 영향을 주지 않습니다. 에디터는 경고를 표시하지만 실행은 됩니다. Section 1 수업 2의 타입 힌트 설명을 다시 확인하십시오."
+      },
+      "explanation": "타입 힌트는 실행에 영향을 주지 않으므로 문자열 \"1\" 과 \"2\" 가 그대로 전달되고, 문자열을 연결한 \"12\" 가 출력됩니다. 이런 잘못된 호출은 실행 전에 에디터(Pylance)가 표시해 줍니다."
+    },
+    {
+      "id": "s04-q3",
+      "lecture": "수업 2",
+      "topic": "가드 절과 None 반환",
+      "question": "이 코드의 출력 결과로 올바른 것은?",
+      "code": "def average(total: int, count: int) -> float | None:\n    if count == 0:\n        return None\n    return total / count\n\nprint(average(10, 4), average(10, 0))",
+      "choices": {
+        "A": "2.5 None",
+        "B": "2 None",
+        "C": "ZeroDivisionError 가 발생한다"
+      },
+      "answer": "A",
+      "wrongReasons": {
+        "B": "/ 연산의 결과는 float 입니다. 10 / 4 를 다시 계산해 보십시오.",
+        "C": "count 가 0 이면 나눗셈을 하기 전에 함수가 끝납니다. 수업 2의 가드 절 예제에서 return 의 역할을 다시 확인하십시오."
+      },
+      "explanation": "average(10, 4) 는 10 / 4 = 2.5 를 돌려줍니다. average(10, 0) 은 가드 절에서 None 을 반환하고 함수를 끝내므로 나눗셈이 실행되지 않습니다."
+    },
+    {
+      "id": "s04-q4",
+      "lecture": "수업 3",
+      "topic": "기본값 인자",
+      "question": "이 코드를 실행한 결과로 올바른 것은?",
+      "code": "def greet(greeting: str = \"안녕하세요\", name: str) -> str:\n    return f\"{greeting}, {name}님\"",
+      "choices": {
+        "A": "함수가 정상적으로 정의된다",
+        "B": "SyntaxError 가 발생한다",
+        "C": "greet 를 호출할 때 TypeError 가 발생한다"
+      },
+      "answer": "B",
+      "wrongReasons": {
+        "A": "기본값이 있는 매개변수와 없는 매개변수의 순서에는 규칙이 있습니다. 수업 3의 기본값 인자 규칙을 다시 확인하십시오.",
+        "C": "이 코드는 함수를 호출하지 않았습니다. 문제는 함수를 정의하는 줄에 있습니다. 수업 3의 기본값 인자 규칙을 다시 확인하십시오."
+      },
+      "explanation": "기본값이 있는 매개변수는 기본값이 없는 매개변수 뒤에 두어야 합니다. 그렇지 않으면 함수를 정의하는 단계에서 SyntaxError 가 발생합니다. def greet(name: str, greeting: str = \"안녕하세요\") 로 씁니다."
+    },
+    {
+      "id": "s04-q5",
+      "lecture": "수업 3",
+      "topic": "키워드 인자",
+      "question": "이 코드의 출력 결과로 올바른 것은?",
+      "code": "def calc_price(price: int, quantity: int = 1, discount: int = 0) -> int:\n    return price * quantity - discount\n\nprint(calc_price(1000, discount=100), calc_price(quantity=3, price=1000))",
+      "choices": {
+        "A": "900 3000",
+        "B": "1000 3000",
+        "C": "900 1000"
+      },
+      "answer": "A",
+      "wrongReasons": {
+        "B": "discount=100 은 이름을 지정하여 discount 에 100 을 전달합니다. 첫 번째 호출의 계산을 다시 해 보십시오.",
+        "C": "키워드 인자는 순서와 관계없이 이름이 같은 매개변수에 전달됩니다. 두 번째 호출에서 quantity 의 값을 다시 확인하십시오."
+      },
+      "explanation": "첫 번째 호출은 quantity 가 기본값 1 이므로 1000 * 1 - 100 = 900 입니다. 두 번째 호출은 키워드 인자로 price 에 1000, quantity 에 3 을 전달하므로 3000 입니다."
+    }
+  ]
+}

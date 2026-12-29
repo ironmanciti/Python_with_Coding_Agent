@@ -1,0 +1,12 @@
+.venv/
+__pycache__/
+.pytest_cache/
+.quiz-progress/
+
+todo/*.db
+todo/*.db-journal
+
+# 실습과 예제를 실행할 때 만들어지는 파일
+todos.json
+user.json
+memo.txt
