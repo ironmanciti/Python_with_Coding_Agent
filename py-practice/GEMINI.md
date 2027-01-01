@@ -65,7 +65,7 @@ Python 을 처음 배우는 수강생이 사용하는 저장소다. 설명은 �
 |---|---|
 | Section 2 | 들여쓰기, 주석, 변수 할당, 여러 변수 할당, int · float · str · bool · None, type(), is None, 산술 연산자(+ - * / // % **), int() · float() · str(), 복합 대입 연산자, f-string 과 서식({x:,} {x:.2f}), 인덱싱과 슬라이싱, 문자열 메서드(strip, upper, lower, replace, split, join), in, len(), input(), print()의 sep · end |
 | Section 3 | if · elif · else, 비교 연산자, Truthy/Falsy, and · or · not, while, break · continue, for, range(), 조건 표현식 |
-| Section 4 | def, return, 매개변수와 반환값의 타입 힌트, 가드 절, None 반환, 기본값 인자, 키워드 인자 |
+| Section 4 | def, return, 매개변수와 반환값의 타입 힌트, None 반환, 기본값 인자, 키워드 인자 |
 | Section 5 | 딕셔너리 생성과 조회, 키 추가 · 수정 · del, in, pop, get(기본값), keys · values · items, 딕셔너리 순회, or 로 기본값 지정 |
 | Section 6 | 리스트와 인덱스, append · insert · remove · pop · sort, copy, 튜플, 언패킹, 리스트 슬라이싱, enumerate, zip, 리스트 컴프리헨션(if 포함), 딕셔너리의 리스트, len · sum · max · min · sorted · round |
 | Section 7 | 클래스와 인스턴스, `__init__`, self, 메서드, 상속, super(), isinstance(), `__str__` · `__repr__`, 밑줄(_)로 시작하는 이름, 데코레이터 읽기, @dataclass, 기본값, frozen=True |
