@@ -1,6 +1,6 @@
 # 빈칸 채우기 실습 채점 스크립트
 # 사용법: python .claude/skills/check/scripts/check.py <키 | 파일 경로 | list>
-#   키: "2-1" = exercises/section02 의 01_*.py, "9-1" = exercises/section09 의 test_01_*.py
+#   키: "2-1" = exercises/section02 의 01_*.py, "9-1" = exercises/section09 의 01_*.py
 # 실습 파일을 실행하여 파일 끝의 "기대 출력" 블록과 실제 출력을 비교하고, 결과를 JSON으로 출력한다.
 # 파일 이름이 test_ 로 시작하는 실습은 pytest 로 실행하고, pytest 결과의 요약 줄을 비교한다.
 import json

@@ -15,7 +15,7 @@ argument-hint: "[섹션-실습 번호 | list]"
 
 | 인자 | 뜻 | 예 |
 |---|---|---|
-| 키 | `섹션-실습 번호` | `2-1` = `exercises/section02/01_*.py`, `9-1` = `exercises/section09/test_01_*.py` |
+| 키 | `섹션-실습 번호` | `2-1` = `exercises/section02/01_*.py`, `9-1` = `exercises/section09/01_*.py` |
 | `list` | 실습 목록만 보여 주고 끝낸다 | |
 | (없음) | 가장 최근에 저장한 실습 파일을 채점한다 | |
 
@@ -33,7 +33,7 @@ python .claude/skills/check/scripts/check.py <키>
 - 출력은 JSON이다. 종료 코드 0은 통과, 1은 미통과, 2는 실습 파일을 찾지 못한 경우다.
 - 종료 코드가 2이면 `error` 메시지를 그대로 전하고 멈춘다.
 - 실습 파일을 직접 실행하거나 수정하지 않는다. 빈칸을 대신 채우지 않는다.
-- 파일 이름이 `test_` 로 시작하는 실습(실습 9-1)은 스크립트가 pytest 로 실행한다. `runError` 가 pytest 가 설치되어 있지 않다는 내용이면, 가상 환경을 활성화하고 `pip install -r requirements.txt` 를 실행하도록 안내하고 멈춘다.
+- 파일 이름이 `test_` 로 시작하는 실습은 스크립트가 pytest 로 실행한다. `runError` 가 pytest 가 설치되어 있지 않다는 내용이면, 가상 환경을 활성화하고 `pip install -r requirements.txt` 를 실행하도록 안내하고 멈춘다.
 
 JSON 필드:
 
