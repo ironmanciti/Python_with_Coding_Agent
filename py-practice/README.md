@@ -27,23 +27,21 @@ pip install -r requirements.txt
 | `playground/` | 자유롭게 코드를 작성하고 실행하는 곳 (채점하지 않습니다) | 1 ~ 9 |
 | `exercises/sectionNN/` | 빈칸 채우기 실습 파일 (`/check` 로 채점합니다) | 2 ~ 9 |
 | `quizzes/` | 섹션별 복습 퀴즈 문제 (`/quiz` 로 풉니다) | 2 ~ 6 |
-| `examples/` | Streamlit 예제 | 10 |
-| `todo/` | 할 일 목록 프로젝트 (명세, 표준 프롬프트, 제공 저장소 모듈) | 11 |
+| `ledger/` | 터미널 가계부 종합 실습 (명세, 표준 프롬프트, 연습용 데이터) | 10 |
 | `.claude/skills/` | `/check`, `/quiz`, `/explain` 스킬 | 전체 |
 | `CLAUDE.md` · `AGENTS.md` · `GEMINI.md` | AI 코딩 도구가 이 프로젝트에서 따르는 지침 | 전체 |
-| `requirements.txt` · `.venv/` | 패키지 목록과 가상 환경 (`.venv` 는 설치할 때 만들어집니다) | 전체 |
+| `requirements.txt` · `.venv/` | 패키지 목록과 가상 환경 (`.venv` 는 `venv` 명령으로 만듭니다) | 전체 |
 
 ## 명령
 
 | 명령 | 동작 |
 |---|---|
 | `python playground/hello.py` | 파일 하나를 실행 |
-| `streamlit run examples/hello_st.py` | Streamlit 예제 실행 (http://localhost:8501) |
-| `streamlit run todo/app.py` | 할 일 목록 프로젝트 실행 |
-| `pytest todo` | 할 일 목록 프로젝트의 테스트 실행 |
-| `python todo/store.py reset` | 할 일 데이터를 처음 상태로 되돌림 |
+| `python ledger/main.py` | 터미널 가계부 실행 |
+| `pytest ledger` | 터미널 가계부의 테스트 실행 |
+| `python ledger/sample.py` | 연습용 거래 8건 만들기 (모두 지우기: `python ledger/sample.py reset`) |
 
-명령은 모두 이 폴더(requirements.txt 가 있는 폴더)에서 실행합니다. Streamlit 서버는 터미널에서 Ctrl + C 로 종료합니다.
+명령은 모두 이 폴더(requirements.txt 가 있는 폴더)에서 실행합니다.
 
 ## 빈칸 채우기 실습
 
@@ -64,6 +62,14 @@ pip install -r requirements.txt
 | 7 | 7-1 클래스와 상속, 7-2 특수 메서드와 dataclass |
 | 8 | 8-1 예외 처리와 파일 입출력, 8-2 파일과 JSON |
 | 9 | 9-1 모듈과 import |
+
+## 종합 실습: 터미널 가계부
+
+Section 2 ~ 9 의 문법을 모두 사용하여 수입과 지출을 기록하는 가계부를 만듭니다.
+
+1. `ledger/SPEC.md` 를 읽습니다.
+2. `ledger/PROMPTS.md` 의 프롬프트를 1단계부터 차례로 입력하여 구현합니다.
+3. 단계마다 완료 조건을 확인하고, 생성된 코드에서 배운 문법을 찾아 읽습니다.
 
 ## 복습 퀴즈
 
