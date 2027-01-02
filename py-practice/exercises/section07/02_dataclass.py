@@ -1,4 +1,4 @@
-# 실습 7-2. 특수 메서드와 dataclass (수업 2)
+# 실습 7-2. 특수 메서드와 dataclass
 # 빈칸(___)을 채우고 저장한 뒤, AI 코딩 도구에 /check 7-2 를 입력합니다.
 
 from dataclasses import dataclass
